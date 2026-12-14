@@ -15,7 +15,7 @@ The full code for this project is hosted at [https://www.github.com/kafkaesc/por
 
 ## 📋 Prerequisites
 
-- [Node 22+](https://nodejs.org)
+- [Node 22.13+](https://nodejs.org) (for the built-in `node:sqlite` module)
 - [pnpm](https://pnpm.io)
 
 ## 📦 Installation & Operation

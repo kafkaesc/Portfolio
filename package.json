@@ -3,13 +3,14 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "next dev",
-		"build": "next build",
+		"build-db": "node scripts/build-db.mjs",
+		"dev": "pnpm build-db && next dev",
+		"build": "pnpm build-db && next build",
 		"start": "next start",
 		"lint": "eslint src/",
-		"test": "jest",
-		"test:watch": "jest --watch",
-		"test:coverage": "jest --coverage"
+		"test": "pnpm build-db && jest",
+		"test:watch": "pnpm build-db && jest --watch",
+		"test:coverage": "pnpm build-db && jest --coverage"
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",

@@ -38,3 +38,6 @@ next-env.d.ts
 /.vscode/
 
 *.notes.txt
+
+# built from data/employees.sql by scripts/build-db.mjs
+/data/*.db
