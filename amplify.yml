@@ -1,17 +1,27 @@
 version: 1
 frontend:
   phases:
+    # Set up the build machine and install dependencies
     preBuild:
       commands:
+        # Install Node.js 24. The live site runs on the same major version it
+        # was built with, and the employees API needs node:sqlite (22.13+)
+        - nvm install 24
+        # Turn on Corepack, which provides pnpm
         - corepack enable
+        # Install dependencies via pnpm install --frozen-lockfile
         - pnpm install --frozen-lockfile
+    # Build the site
     build:
       commands:
+        # Build data/employees.db from data/employees.sql, then build Next
         - pnpm run build
+  # Deploy Next's build output, including the server code for the API
   artifacts:
     baseDirectory: .next
     files:
       - '**/*'
+  # Keep node_modules between builds so installs are faster
   cache:
     paths:
       - node_modules/**/*
